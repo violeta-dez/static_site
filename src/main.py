@@ -1,2 +1,2 @@
 def main():
-    print("hello world")
+    echo("hello world")
