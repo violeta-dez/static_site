@@ -1,2 +1,7 @@
+from textnode import *
+
 def main():
-    echo("hello world")
+    obj = TextNode("this is some text", TextType.PLAIN, None)
+    print(obj)
+
+main()
