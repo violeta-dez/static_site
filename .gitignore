@@ -2,4 +2,4 @@ __pycache__/
 
 # testing
 test.sh
-src/test_textnode.py
+src/test_*
