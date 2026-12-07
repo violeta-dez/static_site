@@ -47,15 +47,13 @@ class LeafNode(HTMLNode): # an HTML node that must have a Value and cannot have 
     def to_html(self):
         if self.value == None:
             raise ValueError("Value cannot be None")
-        if self.tag == None:
-            return self.value
         
         match self.tag: # Checks tag and responds accordingly
             case None: # If there is no tag, then it is raw text. Push the value
                 return self.value
             case "img": # For images, Value is an empty string and the props do the magic
-                return f"<{self.tag} {self.props_to_html()} />"
-            case _: # For everything else, regular html formatting is good
+                return f"<{self.tag}{self.props_to_html()} />"
+            case _: # For everything else, regular html formatting
                 return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
     
     def __repr__(self):
